@@ -1,0 +1,23 @@
+# 11｜加上 PostgreSQL：每次快照寫進資料庫，down 之後資料還在
+services:
+  playground:
+    build: ../playground
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: kev
+      POSTGRES_PASSWORD: kev
+      POSTGRES_DB: kev
+    volumes:
+      - kevdb:/var/lib/postgresql/data
+  snapshot:
+    build: ../app
+    environment:
+      PLAYGROUND: http://playground:8000/
+      DATABASE_URL: postgresql://kev:kev@db:5432/kev
+      OUTPUT_DIR: /tmp/out
+    depends_on:
+      - playground
+      - db
+volumes:
+  kevdb:

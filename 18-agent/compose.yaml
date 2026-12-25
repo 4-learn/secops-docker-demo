@@ -1,0 +1,26 @@
+# 18｜把 agent 關進籠子：只連得到 lab 網路裡的練習站和模型，連不到外面
+services:
+  playground:
+    build: ../playground
+    networks: [lab]
+  llm:                       # 課堂上換成老師的共用端點也可以，只要改 LLM_BASE_URL
+    image: ollama/ollama
+    volumes: [ollama:/root/.ollama]
+    networks: [lab, models]
+  agent:
+    build: .
+    environment:
+      LLM_BASE_URL: http://llm:11434
+      LLM_MODEL: qwen2.5:3b
+      ALLOW_HOSTS: playground
+    networks: [lab]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    depends_on: [playground, llm]
+networks:
+  lab:
+    internal: true           # 這個網路沒有對外的路：agent 想連 8.8.8.8 也連不到
+  models: {}                 # 只有 llm 有這個網路（第一次要下載模型）
+volumes:
+  ollama:

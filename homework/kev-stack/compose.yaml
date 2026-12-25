@@ -1,0 +1,16 @@
+# 作業：一行 docker compose up 就跑一次快照
+#
+# TODO 2（第 11、12 格）：
+#   - db 的資料要放在 named volume（kevdb），down 再 up 資料還在
+#   - db 加 healthcheck（pg_isready），snapshot 要等 db healthy 才啟動
+#   過關：連續 up 兩次，第二次印出「資料庫裡共有 2 次快照」
+services:
+  db:
+    image: postgres:16
+    environment: {POSTGRES_USER: kev, POSTGRES_PASSWORD: kev, POSTGRES_DB: kev}
+  snapshot:
+    build: .
+    image: kev-stack:hw
+    environment:
+      DATABASE_URL: postgresql://kev:kev@db:5432/kev
+    depends_on: [db]

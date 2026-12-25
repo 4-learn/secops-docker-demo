@@ -1,0 +1,25 @@
+# 12｜healthcheck：db 真的能用了才啟動 snapshot；掛了自動重啟
+services:
+  playground:
+    build: ../playground
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/robots.txt')"]
+      interval: 2s
+      retries: 10
+  db:
+    image: postgres:16
+    environment: {POSTGRES_USER: kev, POSTGRES_PASSWORD: kev, POSTGRES_DB: kev}
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "kev"]
+      interval: 2s
+      retries: 15
+  snapshot:
+    build: ../app
+    environment:
+      PLAYGROUND: http://playground:8000/
+      DATABASE_URL: postgresql://kev:kev@db:5432/kev
+      OUTPUT_DIR: /tmp/out
+    depends_on:
+      playground: {condition: service_healthy}
+      db: {condition: service_healthy}

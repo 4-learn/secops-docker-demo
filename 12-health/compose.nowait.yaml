@@ -1,0 +1,11 @@
+# 對照組：沒有 healthcheck，db 一啟動 snapshot 就去連
+services:
+  db:
+    image: postgres:16
+    environment: {POSTGRES_USER: kev, POSTGRES_PASSWORD: kev, POSTGRES_DB: kev}
+  snapshot:
+    build: ../app
+    environment:
+      DATABASE_URL: postgresql://kev:kev@db:5432/kev
+      OUTPUT_DIR: /tmp/out
+    depends_on: [db]

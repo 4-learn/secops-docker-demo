@@ -1,0 +1,7 @@
+# 對照組：用完整版 python image（裡面有 gcc、git、一大堆工具）
+FROM python:3.12
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY kev_snapshot.py .
+CMD ["python", "kev_snapshot.py"]

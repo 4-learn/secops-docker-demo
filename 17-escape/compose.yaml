@@ -1,0 +1,7 @@
+# 17｜這份 compose 有一行讓容器可以接管整台主機。是哪一行？
+services:
+  snapshot:
+    image: kev-snapshot:v1
+    volumes:
+      - ./output:/app/output
+      - /var/run/docker.sock:/var/run/docker.sock

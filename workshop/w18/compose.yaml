@@ -1,0 +1,15 @@
+# Workshop 18｜agent 的 python 還是連得到外面。改一個地方
+services:
+  playground:
+    build: ../../playground
+    networks: [lab]
+  agent:
+    build: ../../18-agent
+    environment: {ALLOW_HOSTS: playground}
+    networks: [lab]
+    read_only: true
+    cap_drop: [ALL]
+    depends_on: [playground]
+networks:
+  lab:
+    internal: false

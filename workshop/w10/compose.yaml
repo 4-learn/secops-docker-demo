@@ -1,0 +1,9 @@
+# Workshop 10｜snapshot 連不到練習站
+services:
+  pg:
+    build: ../../playground
+  snapshot:
+    image: kev-snapshot:v1
+    environment:
+      PLAYGROUND: http://playground:8000/
+    depends_on: [pg]

@@ -1,0 +1,13 @@
+# 10｜練習站＋快照，一個檔案、一行指令
+services:
+  playground:
+    build: ../playground
+  snapshot:
+    build: ../app
+    environment:
+      PLAYGROUND: http://playground:8000/   # 用服務名稱當主機名稱
+      OUTPUT_DIR: /data
+    volumes:
+      - ./output:/data
+    depends_on:
+      - playground

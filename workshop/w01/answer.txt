@@ -1,0 +1,6 @@
+1 能 image 裡固定 Python 版本
+2 能 換個環境就好了
+3 能 系統套件裝在 image 裡
+4 不能 容器也要網路
+5 能 Docker Desktop 用 WSL2 跑 Linux 容器
+6 能 requirements.txt 固定版本後 build 進 image

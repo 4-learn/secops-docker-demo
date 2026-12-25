@@ -1,0 +1,9 @@
+# Workshop 17｜這份 compose 讓 snapshot 容器可以接管主機。找出來、刪掉，再跑 check.sh
+services:
+  snapshot:
+    image: kev-snapshot:v1
+    environment:
+      OUTPUT_DIR: /data
+    volumes:
+      - ./output:/data
+      - /var/run/docker.sock:/var/run/docker.sock

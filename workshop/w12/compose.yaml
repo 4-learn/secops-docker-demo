@@ -1,0 +1,13 @@
+# Workshop 12｜playground 永遠不會 healthy，snapshot 一直等不到
+services:
+  playground:
+    build: ../../playground
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/robots.txt"]
+      interval: 2s
+      retries: 5
+  snapshot:
+    image: kev-snapshot:v1
+    environment: {PLAYGROUND: "http://playground:8000/"}
+    depends_on:
+      playground: {condition: service_healthy}
